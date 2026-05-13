@@ -1,0 +1,23 @@
+-- up
+
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  product_id INTEGER NOT NULL,
+  quantity INTEGER NOT NULL,
+  total NUMERIC NOT NULL,
+  order_date TIMESTAMP NOT NULL,
+  shipped BOOLEAN NULL
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  price NUMERIC NOT NULL,
+  discount NUMERIC NULL,
+  in_stock BOOLEAN NOT NULL
+);
+
+-- down
+
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS products;
